@@ -5,7 +5,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b5c7a">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" href="favicon.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon-dark.png" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pôle Rehab">
@@ -207,6 +209,7 @@ textarea{min-height:110px}
 .toast.tu{display:flex;align-items:center;gap:14px}.toast.tu button{background:transparent;border:0;color:#7fd8e2;font-weight:700;font-size:15px;padding:4px 2px;min-height:0;cursor:pointer}
 @media print{.btabs,.btsp,.toast{display:none!important}}
 @media (prefers-color-scheme:dark){:root[data-skin=""]:not([data-theme="light"]) .phb{background:rgba(92,192,228,.16)!important;color:#bfe6f4!important}:root[data-skin=""]:not([data-theme="light"]) .tile.ok{background:rgba(13,180,198,.16);color:#8ee3ec;border-color:rgba(13,180,198,.6)}:root[data-skin=""]:not([data-theme="light"]) .tile.ko{background:rgba(240,163,94,.16);color:#f8c99c;border-color:rgba(240,163,94,.6)}:root[data-skin=""]:not([data-theme="light"]) .tile.na{background:rgba(255,255,255,.06);color:var(--mu);border-color:rgba(255,255,255,.2)}:root[data-skin=""]:not([data-theme="light"]) .cr.ko small{color:#f8c99c}:root[data-skin=""]:not([data-theme="light"]) .cr.ok small{color:#8ee3ec}:root[data-skin=""]:not([data-theme="light"]) .brand{background:#fff}}
+.mv{border:2px solid var(--ac)}.mvl{display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin:0;padding:14px;border-radius:12px;background:var(--ac);color:#fff;font-weight:700;font-size:17px}
 .foot{margin:14px 0 0;font-size:13px;text-align:center;color:var(--mu)}
 .ptp{white-space:pre-wrap;font-size:14px;line-height:1.5;min-height:110px;border:1px solid var(--bd);border-radius:8px;padding:8px}.ptp.empty{min-height:150px;background:repeating-linear-gradient(transparent 0 27px,var(--bd) 27px 28px)}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}body{background:#fff}#app{max-width:none;padding:0}.noprint{display:none!important}.sheet{border:0;border-radius:0;padding:0;margin:0}.brand{border-radius:0;padding:0 0 4mm;margin:0;justify-content:center}.brand img{height:54px}}
@@ -468,7 +471,8 @@ function rows(){const q=Q.trim().toLowerCase(),ps=S.patients.filter(p=>(FILT==='
 return ps.length?ps.map(card).join(''):`<p class="mu">${S.patients.length?'Aucun patient ne correspond.':'Aucun patient. Ajoutez le premier pour commencer le suivi.'}</p>`}
 function setF(f){FILT=f;render()}
 function vList(){const nb=r=>S.patients.filter(p=>!r||p.reg===r).length;
-return `<header><h1>Patients</h1><span>${S.pin?'<button class="sm" onclick="lockNow()" aria-label="Verrouiller">Verrouiller</button> ':''}<button class="sm" onclick="go({v:'settings'})">Réglages</button> <button class="sm" onclick="go({v:'backup'})">Sauvegarde</button></span></header>
+return `<div class="card mv"><h2 style="margin:0 0 6px">L’appli a déménagé</h2><p style="margin:0 0 10px">Cette version n’est plus mise à jour. La nouvelle, <b>Le Pôle Rehab</b>, s’installe sur l’écran d’accueil et sauvegarde plus facilement.</p><ol style="margin:0 0 12px;padding-left:20px;line-height:1.5"><li>Sauvegardez vos données ici.</li><li>Ouvrez la nouvelle appli.</li><li>Dans Sauvegarde → Restaurer, choisissez le fichier (ou collez le texte copié).</li></ol>${S.patients.length?`<button class="pri" style="margin:0 0 8px" onclick="bkExport(1)">1. Sauvegarder mes données</button><button class="sm" style="width:100%;margin:0 0 8px" onclick="go({v:'backup'})">Autres moyens (Partager, Copier)</button>`:''}<a class="pri mvl" href="https://cptpaf.github.io/Le-Pole-Rehab/" target="_blank" rel="noopener">${S.patients.length?'2. ':''}Ouvrir Le Pôle Rehab</a></div>
+<header><h1>Patients</h1><span>${S.pin?'<button class="sm" onclick="lockNow()" aria-label="Verrouiller">Verrouiller</button> ':''}<button class="sm" onclick="go({v:'settings'})">Réglages</button> <button class="sm" onclick="go({v:'backup'})">Sauvegarde</button></span></header>
 <button class="pri" onclick="go({v:'fiche'})">+ Nouveau patient</button>
 ${(()=>{const n=S.patients.filter(isOld).length;return n?`<div class="ban">${n} dossier${n>1?'s':''} sans bilan depuis plus de 5 ans. Pense à ${n>1?'les':'le'} sauvegarder puis à ${n>1?'les':'le'} supprimer.<br><button onclick="setF('${FILT==='old'?'':'old'}')">${FILT==='old'?'Afficher tous les patients':'Voir '+(n>1?'ces dossiers':'ce dossier')}</button></div>`:''})()}
 ${AST==='ask'?`<div class="ban bkb"><span>Sauvegarde automatique en pause.</span><button class="pri" onclick="autoResume()">Reprendre</button></div>`:AST==='on'?`<p class="mu" style="margin:8px 2px 0;font-size:13px">✓ Sauvegarde automatique dans « ${esc(AH.name)} »${S.lb?' · '+fd(S.lb):''}</p>`:bkDirty()?`<div class="ban bkb"><span>${bkAge()==null?'Aucune sauvegarde enregistrée.':'Modifications non sauvegardées'+(bkAge()?' · dernière sauvegarde il y a '+bkAge()+' j':'')+'.'}</span><button class="pri" onclick="bkExport(1)">Sauvegarder</button></div>`:S.patients.length?`<p class="mu" style="margin:8px 2px 0;font-size:13px">✓ Tout est sauvegardé${bkAge()===0?' aujourd’hui':bkAge()!=null?' (il y a '+bkAge()+' j)':''}.</p>`:''}
