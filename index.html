@@ -221,7 +221,7 @@ textarea{min-height:110px}
 .qsv{display:flex;gap:8px}.qsv label{flex:1;position:relative}.qsv input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.qsv span{display:flex;align-items:center;justify-content:center;height:44px;border:1.5px solid var(--bd);border-radius:12px;font-weight:700;font-size:17px;background:var(--card)}.qsv input:checked+span{background:#0d8f9e;border-color:#0d8f9e;color:#fff}.qsv input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
 .foot{margin:14px 0 0;font-size:13px;text-align:center;color:var(--mu)}
 .ptp{white-space:pre-wrap;font-size:14px;line-height:1.5;min-height:110px;border:1px solid var(--bd);border-radius:8px;padding:8px}.ptp.empty{min-height:150px;background:repeating-linear-gradient(transparent 0 27px,var(--bd) 27px 28px)}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}body{background:#fff}#app{max-width:none;padding:0}.noprint{display:none!important}.sheet{border:0;border-radius:0;padding:0;margin:0}.brand{border-radius:0;padding:0 0 4mm;margin:0;justify-content:center}.brand img{height:54px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}body{background:#fff}#app{max-width:none;padding:0}.noprint{display:none!important}.sheet{border:0;border-radius:0;padding:0;margin:0}.brand{border-radius:0;padding:0 0 4mm;margin:0;justify-content:center}.brand img{height:54px}.ft{display:none!important}.sheet.one{zoom:var(--pz,1);width:var(--pw,auto);break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){.lvb,.lvs i.n,#lvx::after{animation:none!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -543,7 +543,7 @@ el.className='card qres '+(r.risk?'ok':'ko');el.innerHTML=`<h2>Score : ${r.tot} 
 function qsSave(k){const id=$('q_pt').value;if(!id){toast('Choisissez d’abord un patient.');return}const p=P(id),r=qscCalc(k);if(r.miss){toast('Complétez tous les items avant de joindre le résultat.');return}p.qz=p.qz||[];p.qz.push({id:Date.now().toString(36),k,d:today(),ok:r.risk,lab:r.lab,r:'Score '+r.tot+(r.parts.length?' · '+r.parts.map(x=>x.t.split(' (')[0].toLowerCase()+' '+x.v).join(' · '):'')});save();toast('Résultat joint au dossier de '+p.code+'.')}
 function qzCard(p){const L=(p.qz||[]);if(!L.length)return '';return `<div class="card"><h2>Questionnaires</h2>${L.slice().reverse().map(q=>{const d=QZL.find(x=>x.k===q.k)||{t:q.k};return `<div class="qzr"><div class="cr crs ${q.ok?'ko':'na'}"><i aria-hidden="true">${q.ok?'!':'–'}</i><div><b>${d.t} · ${fd(q.d)}</b><small>${q.lab?esc(q.lab):q.ok?'Critères remplis':'Critères non remplis'} · ${esc(q.r)}</small></div></div><button class="sm" aria-label="Retirer" onclick="qzDel('${p.id}','${q.id}')">✕</button></div>`}).join('')}</div>`}
 function qzDel(pid,qid){const p=P(pid),snap=JSON.stringify(S.patients);p.qz=(p.qz||[]).filter(q=>q.id!==qid);save();render();UNDO=snap;toastU('Questionnaire retiré.')}
-function render(){if(LOCK){app.innerHTML=brand()+vLock();return}app.innerHTML=brand()+({list:vList,fiche:vFiche,syn:vSyn,bil:vBil,form:vForm,backup:vBackup,pdf:vPdf,run:vRun,settings:vSet,evo:vEvo,qz:vQz,qz_budapest:vBud,qz_leafq:()=>vQf('leafq'),qz_tsk:()=>vQs('tsk'),qz_pcs:()=>vQs('pcs'),qz_isi:()=>vQs('isi')})[V.v]()+(V.v==='pdf'||V.v==='run'?'':`<footer class="ft"><img src="${MONO}" alt="Le Pôle"></footer>`);if(V.v==='form')formInit();
+function render(){if(LOCK){app.innerHTML=brand()+vLock();return}app.innerHTML=brand()+({list:vList,fiche:vFiche,syn:vSyn,bil:vBil,form:vForm,backup:vBackup,pdf:vPdf,run:vRun,settings:vSet,evo:vEvo,qz:vQz,qz_budapest:vBud,qz_leafq:()=>vQf('leafq'),qz_tsk:()=>vQs('tsk'),qz_pcs:()=>vQs('pcs'),qz_isi:()=>vQs('isi')})[V.v]()+(V.v==='pdf'||V.v==='run'?'':`<footer class="ft"><img src="${MONO}" alt="Le Pôle"></footer>`);if(V.v==='form')formInit();if(V.v==='pdf')setTimeout(fitPrint,50);
 if(V.v==='qz_budapest')budUpd();if(V.v==='qz_leafq')qfUpd('leafq');if(/^qz_(tsk|pcs|isi)$/.test(V.v))qsUpd(V.v.slice(3));if(V.v==='form'){ybLive('d');ybLive('g');TS(P(V.id)).filter(t=>t.lsi).forEach(t=>lsiLive(t.k))}}
 const hdr=p=>`<header><h1>${esc(p.code)}</h1><button class="sm" onclick="go({v:'list'})">‹ Patients</button></header>`;
 const TIC={'fiche': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg>', 'syn': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>', 'bil': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 11l2 2 4-4M8.5 17h7"/></svg>'};
@@ -880,16 +880,20 @@ return `<div class="card"><h2>Ankle GO</h2><div class="row"><b class="${g.tot>T(
 
 /* ================= Fiche imprimable ================= */
 const CANPRINT=(()=>{try{return window.self===window.top}catch(e){return false}})();
-function ptx(id,v){const p=P(id);p.pt=v;save();const d=$('ptp');if(d){d.textContent=v;d.classList.toggle('empty',!v.trim())}}
+function ptx(id,v){const p=P(id);p.pt=v;save();const d=$('ptp');if(d){d.textContent=v;d.classList.toggle('empty',!v.trim())}fitPrint();}
 function ptfill(id){const p=P(id),w=weak(p),e=$('ptt');if(!w.length)return;const add=w.map(x=>'• '+x.t+' ('+x.i+')').join('\n');e.value=(e.value.trim()?e.value.trim()+'\n':'')+add;ptx(id,e.value)}
+function fitPrint(){const s=document.querySelector('.sheet.one');if(!s)return;const W=718,H=1047-74,st=s.style,de=document.documentElement.style;de.removeProperty('--pz');de.removeProperty('--pw');
+const prev=[st.width,st.maxWidth];st.maxWidth='none';let z=1;for(let k=0;k<4;k++){st.width=(W/z)+'px';const h=s.scrollHeight,nz=Math.min(1,H/h);if(Math.abs(nz-z)<.004){z=nz;break}z=nz}
+st.width=prev[0];st.maxWidth=prev[1];if(z<1){de.setProperty('--pz',(z-.005).toFixed(3));de.setProperty('--pw',(W/z).toFixed(0)+'px')}}
+addEventListener('beforeprint',fitPrint);
 function vPdf(){const p=P(V.id),A=axes(p),B=cmpAx(p),w=wk(p),ok=A.some(a=>a.s!=null),pt=p.pt||'';
 const row=(k,v)=>v?`<div class="fr"><span>${k}</span><b>${esc(v)}</b></div>`:'';
 const rws=p.reg==='genou'?row('Patient',p.code)+row('Genou opéré',p.side==='Gauche'?'Gauche':'Droit')+row('Opération',p.op)+row('Date de l’opération',p.dop?fd(p.dop)+' · '+dLbl(p).replace(' post-op',''):'')+row('Sport',p.sport)+row('Âge',p.age?p.age+' ans':'')
 :row('Patient',p.code)+row('Cheville atteinte',p.side)+row('Structure atteinte',p.struct)+row('Date du traumatisme',p.inj?fd(p.inj)+' · '+dLbl(p).replace(' depuis l’entorse',''):'')+row('Sport',p.sport)+row('Âge',p.age?p.age+' ans':'');
 return `<header class="noprint"><button class="sm" onclick="go({v:'syn',id:'${p.id}'})">Retour</button><h1>Fiche à imprimer</h1><span></span></header>
 <div class="card noprint"><h2>Points à travailler</h2><p class="mu" style="margin:0 0 6px">Écrivez ici : le texte apparaît sur la fiche ci-dessous. Laissé vide, la fiche garde des lignes pour écrire à la main.</p><textarea id="ptt" oninput="ptx('${p.id}',this.value)">${esc(pt)}</textarea>${weak(p).length?`<button class="sm" style="margin-top:8px" onclick="ptfill('${p.id}')">Insérer les points calculés</button>`:''}
-${cmpSel(p)}${CANPRINT?`<button class="pri" style="margin:12px 0 0" onclick="window.print()">Imprimer ou enregistrer en PDF</button>`:`<p class="mu" style="margin:12px 0 0">Pour obtenir le PDF : menu Exporter, puis PDF.</p>`}</div>
-<div class="sheet">
+${cmpSel(p)}${CANPRINT?`<button class="pri" style="margin:12px 0 0" onclick="fitPrint();window.print()">Imprimer ou enregistrer en PDF</button>`:`<p class="mu" style="margin:12px 0 0">Pour obtenir le PDF : menu Exporter, puis PDF.</p>`}</div>
+<div class="sheet one">
 <div class="sh-h"><div><h2 class="sh-t">${R(p).title}</h2><div class="mu">Établi le ${fd(today())}${S.kine?` par ${esc(S.kine)}`:''}</div></div><span class="badge">${p.reg==='genou'?'':'Phase : '}${PHN(p,p.phase)}</span></div>
 <div class="fgrid">${rws}</div>
 ${cont(p,1)}
