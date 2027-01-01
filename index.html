@@ -974,7 +974,7 @@ function bkPayload(){const{pin,...rest}=S;return JSON.stringify({app:'suivi-lepo
 function bkName(){return 'le-pole-rehab-'+today()+'.json'}
 
 /* ===== Appli installable : hors ligne, stockage durable, sauvegarde auto ===== */
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!window.__hadSW)return;rl=true;location.reload()});window.__hadSW=!!navigator.serviceWorker.controller});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const FSA='showSaveFilePicker' in window;
